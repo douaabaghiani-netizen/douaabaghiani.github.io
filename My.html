@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personality Test</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        width: 350px;
+        text-align: center;
+    }
+    h1 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+    .question {
+        margin: 15px 0;
+        text-align: left;
+    }
+    label {
+        display: block;
+        margin: 5px 0;
+        cursor: pointer;
+    }
+    input[type="radio"] {
+        margin-right: 10px;
+    }
+    button {
+        background: #4CAF50;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 15px;
+    }
+    button:hover {
+        background: #45a049;
+    }
+    .result {
+        margin-top: 20px;
+        font-weight: bold;
+        color: #333;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Personality Test</h1>
+    <input type="text" id="name" placeholder="Enter your name" style="width:100%; padding:8px; margin-bottom:15px;">
+    
+    <div class="question">
+        <p>1. How do you usually make decisions?</p>
+        <label><input type="radio" name="q1" value="logical"> Logical</label>
+        <label><input type="radio" name="q1" value="emotional"> Emotional</label>
+        <label><input type="radio" name="q1" value="balanced"> Balanced</label>
+    </div>
+
+    <div class="question">
+        <p>2. How do you approach new tasks?</p>
+        <label><input type="radio" name="q2" value="cautious"> Cautious</label>
+        <label><input type="radio" name="q2" value="adventurous"> Adventurous</label>
+        <label><input type="radio" name="q2" value="planned"> Planned</label>
+    </div>
+
+    <div class="question">
+        <p>3. How do you prefer to spend free time?</p>
+        <label><input type="radio" name="q3" value="alone"> Alone</label>
+        <label><input type="radio" name="q3" value="with_friends"> With friends</label>
+        <label><input type="radio" name="q3" value="learning"> Learning</label>
+    </div>
+
+    <button onclick="calculateResult()">Show My Personality</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculateResult() {
+    const name = document.getElementById('name').value;
+    if(!name) {
+        alert("Please enter your name!");
+        return;
+    }
+
+    let score = { logical: 0, emotional: 0, balanced: 0 };
+
+    // Question 1
+    const q1 = document.querySelector('input[name="q1"]:checked');
+    if(q1) score[q1.value]++;
+
+    // Question 2
+    const q2 = document.querySelector('input[name="q2"]:checked');
+    if(q2) {
+        if(q2.value === "planned") score.balanced++;
+        else if(q2.value === "adventurous") score.emotional++;
+        else score.logical++;
+    }
+
+    // Question 3
+    const q3 = document.querySelector('input[name="q3"]:checked');
+    if(q3) {
+        if(q3.value === "learning") score.logical++;
+        else if(q3.value === "with_friends") score.emotional++;
+        else score.balanced++;
+    }
+
+    // Determine highest score
+    const maxScore = Math.max(score.logical, score.emotional, score.balanced);
+    let personality = '';
+    if(maxScore === score.logical) personality = 'Logical & Analytical';
+    else if(maxScore === score.emotional) personality = 'Emotional & Creative';
+    else personality = 'Balanced & Adaptable';
+
+    document.getElementById('result').innerHTML = `${name}, your personality is: <br><strong>${personality}</strong>`;
+}
+</script>
+</body>
+</html>
